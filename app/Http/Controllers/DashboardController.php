@@ -11,26 +11,31 @@ class DashboardController extends Controller
     {
         $service = app(YhFinanceService::class);
         $stockValues = $service->getCurrentStockValues();
+
         $data = [
             'regularMarketPreviousClose' => 0,
             'previousCloseAmount' => 0,
             'previousClosePercentage' => 0,
-            'isPositive' => false
+            'isPositive' => false,
         ];
 
-        if(isset($stockValues['AAPL'])) {
-            $currentValue = $stockValues['AAPL']['regularMarketPreviousClose'];
-            $previousValue = $stockValues['AAPL']['previousClose'];
-            
-            $percentageChange = 0;
+        if (!empty($stockValues['AAPL'])) {
+            $currentValue = $stockValues['AAPL']['regularMarketPreviousClose'] ?? 0;
+            $previousValue = $stockValues['AAPL']['previousClose'] ?? 0;
+
+            $previousCloseAmount = $currentValue - $previousValue;
+            $previousClosePercentage = 0;
+
             if ($previousValue > 0) {
-                $percentageChange = (($currentValue - $previousValue) / $previousValue) * 100;
+                $previousClosePercentage = ($previousCloseAmount / $previousValue) * 100;
             }
-            
-            $data['regularMarketPreviousClose'] = round($currentValue, 2);
-            $data['previousCloseAmount'] = round($currentValue - $previousValue, 2);
-            $data['previousClosePercentage'] = round($percentageChange, 2);
-            $data['isPositive'] = $percentageChange >= 0;
+
+            $data = [
+                'regularMarketPreviousClose' => round($currentValue, 2),
+                'previousCloseAmount' => round($previousCloseAmount, 2),
+                'previousClosePercentage' => round($previousClosePercentage, 2),
+                'isPositive' => $previousClosePercentage >= 0,
+            ];
         }
 
         return view('dashboard', compact('data'));

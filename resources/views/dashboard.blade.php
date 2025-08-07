@@ -94,7 +94,7 @@
                 success: function(response) {
                     console.log('Stock data received:', response);
 
-                    const stockData = response['AAPL'];
+                    const stockData = response;
 
                     if (!stockData) {
                         alert('No stock data found in response.');
