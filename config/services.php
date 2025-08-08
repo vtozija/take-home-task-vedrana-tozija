@@ -30,4 +30,8 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'yh-finance' => [
+        'api_key' => env('YH_FINANCE_API_KEY'),
+        'base_url' => env('YH_FINANCE_BASE_URL'),
+    ],
 ];
