@@ -24,17 +24,17 @@ class YhFinanceController extends Controller
             $priceChange = $midpoint - $data['previousClose'];
             
             $response = [
-                'previousClose' => $data['previousClose'],
-                'regularMarketPreviousClose' => $data['regularMarketPreviousClose'],
-                'priceChange' => round($priceChange, 2),
-                'dayHigh' => $data['dayHigh'],
-                'dayLow' => $data['dayLow'],
-                'marketCap' => $data['marketCap'],
-                'volume' => $data['volume'],
-                'open' => $data['open'],
-                'ask' => $data['ask'],
-                'bid' => $data['bid'],
-            ];
+                'previousClose' => $data['previousClose'] ?? null,
+                'regularMarketPreviousClose' => $data['regularMarketPreviousClose'] ?? null,
+                'priceChange' => isset($priceChange) ? round($priceChange, 2) : null,
+                'dayHigh' => $data['dayHigh'] ?? null,
+                'dayLow' => $data['dayLow'] ?? null,
+                'marketCap' => $data['marketCap'] ?? null,
+                'volume' => $data['volume'] ?? null,
+                'open' => $data['open'] ?? null,
+                'ask' => $data['ask'] ?? null,
+                'bid' => $data['bid'] ?? null,
+            ];            
             
             return response()->json($response);
         } catch (\Exception $e) {

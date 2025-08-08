@@ -11,7 +11,7 @@ class DashboardController extends Controller
     {
         $service = app(YhFinanceService::class);
         $stockValues = $service->getCurrentStockValues();
-
+        
         $data = [
             'regularMarketPreviousClose' => 0,
             'previousCloseAmount' => 0,
